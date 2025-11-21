@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Maker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. 기본 배경 및 폰트 설정 (다크 모드) */
+        body {
+            background-color: #121212; /* 스포티파이 배경색 */
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 2. 메인 카드 디자인 */
+        .container {
+            background-color: #181818; /* 카드 배경색 (조금 더 밝은 검정) */
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* 그림자 */
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* 3. 텍스트 스타일 */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        h1 span {
+            color: #1DB954; /* 스포티파이 초록색 */
+        }
+        p.subtitle {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* 4. 입력창 디자인 */
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            background-color: #2a2a2a;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        input[type="text"]:focus {
+            background-color: #333;
+            box-shadow: 0 0 0 2px #1DB954; /* 포커스 시 초록 테두리 */
+        }
+
+        /* 5. 버튼 디자인 (핵심!) */
+        button {
+            background-color: #1DB954;
+            color: black;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #1ed760; /* 마우스 올리면 더 밝게 */
+            transform: scale(1.05); /* 살짝 커지는 효과 */
+        }
+
+        /* 6. 결과 박스 및 플레이어 */
+        .success-box {
+            margin-top: 30px;
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 12px;
+            animation: slideUp 0.5s ease-out;
+        }
+        .success-msg {
+            color: #1DB954;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        iframe {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        /* 애니메이션 효과 정의 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>My <span>Spotify</span> Mix</h1>
+        <p class="subtitle">좋아하는 가수를 입력하고 나만의 플레이리스트를 만드세요.</p>
+
+        <form action="/create" method="post">
+            <input type="text" name="artist" placeholder="아티스트 이름 (예: DoubleU Games)" required autocomplete="off">
+            <button type="submit">플레이리스트 생성하기 🚀</button>
+        </form>
+
+        {% if message %}
+            <div class="success-box">
+                <p class="success-msg">{{ message }}</p>
+                
+                {% if playlist_id %}
+                    <iframe style="border-radius:12px" 
+                            src="https://open.spotify.com/embed/playlist/{{ playlist_id }}?utm_source=generator&theme=0" 
+                            width="100%" 
+                            height="352" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy">
+                    </iframe>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
